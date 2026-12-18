@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Süedanur Özcan – Web Geliştirici</title>
+<meta name="description" content="Süedanur Özcan’ın portfolyosu: sade, hızlı ve erişilebilir web siteleri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF1F4; --ink:#16202B; --muted:#56626F; --line:#C5CED8; --accent:#1F4FD8; --accent-ink:#fff;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#121A23; --ink:#E8EDF2; --muted:#9AA6B3; --line:#2B3744; --accent:#7C9CFF; --accent-ink:#0E1620;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+header.top .mark{font:800 1.1rem var(--display);text-decoration:none}
+nav a{margin-left:1.5rem;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+.hero{padding:6rem 0 5rem}
+.hero h1{font:800 clamp(3.5rem,13vw,9.5rem)/.88 var(--display);letter-spacing:-.045em;margin:0 0 2rem}
+.hero p{max-width:36rem;font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.4rem;border:2px solid var(--ink);text-decoration:none;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+
+section{padding:4rem 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:12rem 1fr;gap:2rem}
+h2{font:800 1.5rem var(--display);letter-spacing:-.02em;margin:0}
+.row > div > p:first-child{margin-top:0}
+
+.project{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.project:first-child{padding-top:0}
+.project:last-child{border-bottom:0;padding-bottom:0}
+.project h3{font:500 1.35rem var(--display);margin:0 0 .4rem}
+.project p{margin:0 0 .6rem;max-width:40rem}
+.stack{color:var(--muted);font-size:.95rem}
+.links a{margin-right:1.2rem;color:var(--accent);font-weight:500}
+
+dl{margin:0}
+dt{font-weight:500;margin-top:1rem}
+dt:first-child{margin-top:0}
+dd{margin:0;color:var(--muted)}
+
+footer{padding:3rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.contact a{font:800 clamp(1.4rem,4vw,2.2rem) var(--display);letter-spacing:-.02em;color:var(--accent)}
+
+@media (max-width:700px){
+  .row{grid-template-columns:1fr;gap:1rem}
+  nav a{margin-left:1rem}
+  .hero{padding:3.5rem 0 3rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">Süedanur Özcan</a>
+    <nav aria-label="Ana menü">
+      <a href="#about">Hakkımda</a><a href="#projects">Projeler</a><a href="#skills">Beceriler</a><a href="#contact">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Süedanur Özcan</h1>
+      <p>Sade, hızlı ve erişilebilir web siteleri geliştiriyorum. Gerçek ürünler üzerinde çalışabileceğim bir staj fırsatı arıyorum.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">Projelerimi gör</a>
+        <a class="btn" href="https://github.com/ozcansuedanur">GitHub profilim</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="row">
+        <h2>Hakkımda</h2>
+        <div>
+          <p>Bir fikri çalışan bir sayfaya dönüştürmeyi seviyorum: yapıyı planlamak, temiz HTML, CSS ve JavaScript yazmak ve sonucu gerçek cihazlarda denemek.</p>
+          <p>Kod dışında yeni araçlar öğrenmeyi ve başkalarının açık kaynak projelerini inceleyip sorunları nasıl çözdüklerine bakmayı seviyorum.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="row">
+        <h2>Projeler</h2>
+        <div>
+          <article class="project">
+            <h3>Birinci proje</h3>
+            <p>Bir iki cümle: ne yapıyor, kimin için ve senin yaptığın kısım ne.</p>
+            <p class="stack">HTML, CSS, JavaScript</p>
+            <p class="links"><a href="https://github.com/ozcansuedanur">Kaynak kod</a><a href="#">Canlı demo</a></p>
+          </article>
+          <article class="project">
+            <h3>İkinci proje</h3>
+            <p>Çözdüğün sorunu ve sonucu anlat, örneğin “sayfa yüklenme süresini yarıya indirdim”.</p>
+            <p class="stack">React, Node.js</p>
+            <p class="links"><a href="https://github.com/ozcansuedanur">Kaynak kod</a><a href="#">Canlı demo</a></p>
+          </article>
+          <article class="project">
+            <h3>Üçüncü proje</h3>
+            <p>Ne öğrendiğine dair kısa bir not ekle. İşverenler bu kısmı okur.</p>
+            <p class="stack">Python</p>
+            <p class="links"><a href="https://github.com/ozcansuedanur">Kaynak kod</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="row">
+        <h2>Beceriler</h2>
+        <dl>
+          <dt>Ön yüz</dt><dd>HTML, CSS, JavaScript, mobil uyumlu tasarım, erişilebilirlik temelleri</dd>
+          <dt>Araçlar</dt><dd>Git, GitHub, VS Code, Figma</dd>
+          <dt>Diller</dt><dd>Türkçe (ana dil), İngilizce</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="row">
+        <h2>İletişim</h2>
+        <div class="contact">
+          <p>Bir proje ya da fırsat mı var? Bana e-posta gönderebilirsin.</p>
+          <a href="mailto:ornek@eposta.com">ornek@eposta.com</a>
+          <p><a style="font:500 1.05rem var(--body);letter-spacing:0" href="https://github.com/ozcansuedanur">github.com/ozcansuedanur</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Süedanur Özcan</footer>
+</div>
+</body>
+</html>
