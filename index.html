@@ -16,9 +16,11 @@
   --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#1E1619; --card:#2A1F23; --ink:#F6E9EA; --muted:#C8ADB2; --line:#3F2E34;
+  :root:not([data-theme=light]){--paper:#1E1619; --card:#2A1F23; --ink:#F6E9EA; --muted:#C8ADB2; --line:#3F2E34;
         --accent:#E79AAB; --accent-ink:#1E1619; --soft:#35252B;}
 }
+:root[data-theme=dark]{--paper:#1E1619; --card:#2A1F23; --ink:#F6E9EA; --muted:#C8ADB2; --line:#3F2E34;
+        --accent:#E79AAB; --accent-ink:#1E1619; --soft:#35252B;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
@@ -109,9 +111,39 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   .bar .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:.5rem;padding-bottom:.4rem}
   nav{width:100%}
 }
+
+::selection{background:var(--accent);color:var(--accent-ink)}
+.pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::after{content:"";position:absolute;right:-3rem;top:1rem;width:15rem;height:15rem;border-radius:50%;background:var(--soft);filter:blur(28px);opacity:.8;z-index:-1;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-16px) scale(1.06)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.hero>*{animation:up .7s ease both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
+.role{font:500 clamp(1.2rem,3vw,1.6rem) var(--display);margin:0 0 1.2rem;min-height:2.2rem}
+.role b{color:var(--accent);font-weight:800}
+.role i{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.wave{display:block;width:100%;height:42px;fill:var(--soft);margin-top:-1rem}
+#about{border-top:0}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+.card,.camp,.item,.stat{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.camp:hover,.item:hover,.stat:hover{transform:translateY(-4px);box-shadow:0 14px 28px -16px color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px var(--accent)}
+nav a{transition:background .2s,color .2s}
+.chips li{transition:background .2s,color .2s,transform .2s}
+.chips li:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+#about h2::before{content:"🌸 "}#journey h2::before{content:"🧭 "}#volunteer h2::before{content:"🤝 "}#work h2::before{content:"💼 "}#education h2::before{content:"🎓 "}#skills h2::before{content:"✨ "}#contact h2::before{content:"💌 "}
+.tg{position:fixed;right:1rem;bottom:1rem;z-index:25;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.2rem;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);transition:transform .2s}
+.tg:hover{transform:scale(1.1) rotate(14deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="pg" id="pg"></div>
 <div class="bar">
   <div class="wrap">
     <a class="mark" href="#top">Süedanur Özcan</a>
@@ -125,6 +157,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <div class="hero">
     <span class="tag">Sosyal Hizmet · 2. sınıf</span>
     <h1>Süedanur Özcan</h1>
+    <div class="role">Ben bir <b id="rot">gönüllü</b><i></i></div>
     <p>İstanbul Sabahattin Zaim Üniversitesi’nde Sosyal Hizmet okuyorum. Çocuklara ve ihtiyaç sahibi bireylere yönelik gönüllülük projelerinde görev alıyorum.</p>
     <div class="btns">
       <a class="btn primary" href="#volunteer">Gönüllülük çalışmalarım</a>
@@ -138,6 +171,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     <div class="stat"><b>10 çocuk</b><span>burs ve abonman desteği (geçen yıl)</span></div>
     <div class="stat"><b>40 aile</b><span>diğer yardım kampanyalarında destek</span></div>
   </div>
+
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 60 480 0 720 30S1200 60 1440 30V60H0Z"/></svg>
 
   <section id="about">
     <div class="row">
@@ -192,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
           <article class="camp wide">
             <span class="ico" aria-hidden="true">🏅</span>
             <span class="when">Burs ve abonman</span>
-            <h4>Öğrenci bursu ve abonman desteği</h4>
+            <h4>Sporcu bursu ve abonman desteği</h4>
             <p>Aktif olarak spor yapan çocuklara verdiğimiz burs ve abonman desteği. Süreçte aktif görev aldım: başvuran çocuklardan istediğimiz bilgiler internet üzerinden alındı, mülakatlar yapıldı ve ailelerle görüşüldü.</p>
             <span class="num">Geçen yıl 10 çocuğa destek</span>
           </article>
@@ -311,6 +346,43 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <div class="wrap"><span>© 2026 Süedanur Özcan</span><a href="#top">Yukarı çık ↑</a></div>
 </footer>
 
+<button class="tg" id="tg" type="button" aria-label="Koyu temaya geç">🌙</button>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+  var pg=document.getElementById('pg');
+  function sc(){var m=root.scrollHeight-root.clientHeight;pg.style.width=(m>0?root.scrollTop/m*100:0)+'%'}
+  addEventListener('scroll',sc,{passive:true});sc();
+
+  if(!rm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');io.unobserve(t);
+      setTimeout(function(){t.classList.remove('rv','in');t.style.transitionDelay=''},1000);
+    })},{threshold:.12});
+    document.querySelectorAll('.stat,.card,.camp,.item,.tl li,.group,.org').forEach(function(el,i){
+      el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el);
+    });
+  }
+
+  var rot=document.getElementById('rot');
+  if(rot&&!rm){
+    var W=['gönüllü','sosyal hizmet öğrencisi','dayanışmaya inanan biri'],wi=0,ci=W[0].length,del=true;
+    (function tick(){
+      var w=W[wi],d;ci+=del?-1:1;rot.textContent=w.slice(0,ci);d=del?40:80;
+      if(!del&&ci===w.length){del=true;d=1600}
+      else if(del&&ci===0){del=false;wi=(wi+1)%W.length;d=300}
+      setTimeout(tick,d);
+    })();
+  }
+
+  var tg=document.getElementById('tg');
+  function cur(){return root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
+  function ap(t){root.setAttribute('data-theme',t);tg.textContent=t==='dark'?'☀️':'🌙';tg.setAttribute('aria-label',t==='dark'?'Açık temaya geç':'Koyu temaya geç')}
+  var sv=null;try{sv=localStorage.getItem('th')}catch(e){}
+  ap(sv||cur());
+  tg.onclick=function(){var n=cur()==='dark'?'light':'dark';ap(n);try{localStorage.setItem('th',n)}catch(e){}};
+})();
+</script>
 <script>
 (function(){
   try{
