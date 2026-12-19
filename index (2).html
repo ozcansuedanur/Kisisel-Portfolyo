@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Süedanur Özcan – Sosyal Hizmet Öğrencisi</title>
+<meta name="description" content="Süedanur Özcan: Sosyal Hizmet öğrencisi. Çocuklara ve ihtiyaç sahibi bireylere yönelik gönüllülük projelerinde görev alıyor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F1EC; --ink:#1E2430; --muted:#5E6573; --line:#D6D0C6; --accent:#B8452F; --accent-ink:#fff;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#171A21; --ink:#ECE8E1; --muted:#A3A8B3; --line:#2E333D; --accent:#F08A72; --accent-ink:#171A21;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;flex-wrap:wrap;gap:.5rem}
+header.top .mark{font:800 1.1rem var(--display);text-decoration:none}
+nav a{margin-left:1.5rem;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+.hero{padding:6rem 0 5rem}
+.hero h1{font:800 clamp(3rem,11vw,8rem)/.9 var(--display);letter-spacing:-.04em;margin:0 0 2rem}
+.hero p{max-width:36rem;font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.4rem;border:2px solid var(--ink);text-decoration:none;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+
+section{padding:4rem 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:12rem 1fr;gap:2rem}
+h2{font:800 1.5rem var(--display);letter-spacing:-.02em;margin:0}
+.row > div > p:first-child{margin-top:0}
+
+.item{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.item:first-child{padding-top:0}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.item h3{font:500 1.35rem var(--display);margin:0 0 .2rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 .6rem}
+.item ul{margin:0;padding-left:1.1rem;max-width:40rem}
+.item li{margin:.2rem 0}
+
+.cols{columns:2;column-gap:2rem;margin:0;padding-left:1.1rem}
+.cols li{margin:.25rem 0;break-inside:avoid}
+dl{margin:0}
+dt{font-weight:500;margin-top:1rem}
+dt:first-child{margin-top:0}
+dd{margin:0;color:var(--muted)}
+
+footer{padding:3rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.contact a.mail{font:800 clamp(1.2rem,4vw,2.2rem) var(--display);letter-spacing:-.02em;color:var(--accent);overflow-wrap:anywhere}
+
+@media (max-width:700px){
+  .row{grid-template-columns:1fr;gap:1rem}
+  nav a{margin:0 1rem 0 0}
+  .hero{padding:3.5rem 0 3rem}
+  .cols{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">Süedanur Özcan</a>
+    <nav aria-label="Ana menü">
+      <a href="#about">Hakkımda</a><a href="#experience">Deneyim</a><a href="#education">Eğitim</a><a href="#skills">Beceriler</a><a href="#contact">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Süedanur Özcan</h1>
+      <p>Sosyal Hizmet öğrencisiyim. Çocuklara ve ihtiyaç sahibi bireylere yönelik gönüllülük projelerinde görev alıyorum.</p>
+      <div class="btns">
+        <a class="btn primary" href="#experience">Deneyimlerimi gör</a>
+        <a class="btn" href="#contact">İletişime geç</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="row">
+        <h2>Hakkımda</h2>
+        <div>
+          <p>İstanbul Sabahattin Zaim Üniversitesi’nde Sosyal Hizmet 2. sınıf öğrencisiyim. Yaklaşık iki buçuk yıldır gönüllülük faaliyetleri içinde yer alıyor, özellikle çocuklar ve ihtiyaç sahibi bireylere yönelik sosyal sorumluluk projelerinde aktif görev alıyorum.</p>
+          <p>Gönüllülük deneyimlerimi mesleki gelişimle birleştirerek sosyal hizmet alanında kendimi geliştirmeyi ve topluma fayda sağlayan çalışmalar yürütmeyi hedefliyorum.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="row">
+        <h2>İş ve gönüllülük deneyimi</h2>
+        <div>
+          <article class="item">
+            <h3>Senin İçin Koşuyorum Platformu</h3>
+            <p class="meta">Gönüllü Sosyal Hizmetler – Platform Koordinasyonu · 2026 – devam ediyor</p>
+          </article>
+          <article class="item">
+            <h3>Spor Güzelleştir Derneği</h3>
+            <p class="meta">Gönüllü Sosyal Hizmetler Birimi – Yönetim Kurulu · 2024 – 2026</p>
+          </article>
+          <article class="item">
+            <h3>Çiçekzade</h3>
+            <p class="meta">Çiçekçi – Satış ve Müşteri Hizmetleri · 2026</p>
+            <ul>
+              <li>Müşteri taleplerinin karşılanması ve satış sürecinde görev alma</li>
+              <li>Çiçek hazırlama ve mağaza düzenine destek olma</li>
+            </ul>
+          </article>
+          <article class="item">
+            <h3>Altun Makina</h3>
+            <p class="meta">Büro Memuru · 2025</p>
+            <ul>
+              <li>Büro ve günlük idari işlerin yürütülmesine destek olma</li>
+              <li>Evrak, dosyalama ve ofis süreçlerinde görev alma</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="row">
+        <h2>Eğitim ve sertifikalar</h2>
+        <div>
+          <article class="item">
+            <h3>İstanbul Sabahattin Zaim Üniversitesi</h3>
+            <p class="meta">Sosyal Hizmet, Lisans · 2025 – devam ediyor · 2. sınıf</p>
+          </article>
+          <article class="item">
+            <h3>TOKİ Kayaşehir Anadolu Lisesi</h3>
+            <p class="meta">2020 – 2024</p>
+          </article>
+          <article class="item">
+            <h3>Sertifikalar</h3>
+            <ul>
+              <li>Başakşehir Belediyesi “Mesleğe İlk Adım” eğitimi</li>
+              <li>Başakşehir Belediyesi “Finansal Okuryazarlık” eğitimi</li>
+              <li>AYGAZ Temel Girişimcilik</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="row">
+        <h2>Beceriler</h2>
+        <div>
+          <ul class="cols">
+            <li>Problem çözme</li>
+            <li>Zaman yönetimi ve organizasyon</li>
+            <li>Takım çalışması ve iletişim</li>
+            <li>Dinleme ve empati</li>
+            <li>Detaylara özen ve dikkat</li>
+            <li>Sorumluluk alma ve iş sahiplenme</li>
+            <li>Hedef odaklı çalışma</li>
+            <li>Sürekli gelişim anlayışı</li>
+          </ul>
+          <dl style="margin-top:2rem">
+            <dt>Diller</dt><dd>İngilizce, İspanyolca</dd>
+            <dt>İlgi alanları</dt><dd>Piyano, yabancı dil öğrenmek, seminerler, yüzme, kamp, izcilik, dans (6–7 yıldır)</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="row">
+        <h2>İletişim</h2>
+        <div class="contact">
+          <p>Gönüllülük, staj ya da iş birliği için bana e-posta gönderebilirsin.</p>
+          <a class="mail" href="mailto:ozcansuedanur@gmail.com">ozcansuedanur@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Süedanur Özcan</footer>
+</div>
+</body>
+</html>
