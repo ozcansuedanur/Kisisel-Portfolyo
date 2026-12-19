@@ -10,182 +10,314 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F4F1EC; --ink:#1E2430; --muted:#5E6573; --line:#D6D0C6; --accent:#B8452F; --accent-ink:#fff;
+  --paper:#FCF4F3; --card:#FFFFFF; --ink:#3B2A2F; --muted:#7D656B; --line:#EDD6D6;
+  --accent:#B65A6D; --accent-ink:#FFFFFF; --soft:#F6E1E2;
   --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
   --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#171A21; --ink:#ECE8E1; --muted:#A3A8B3; --line:#2E333D; --accent:#F08A72; --accent-ink:#171A21;}
+  :root{--paper:#1E1619; --card:#2A1F23; --ink:#F6E9EA; --muted:#C8ADB2; --line:#3F2E34;
+        --accent:#E79AAB; --accent-ink:#1E1619; --soft:#35252B;}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
 a{color:inherit}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;flex-wrap:wrap;gap:.5rem}
-header.top .mark{font:800 1.1rem var(--display);text-decoration:none}
-nav a{margin-left:1.5rem;text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 
-.hero{padding:6rem 0 5rem}
-.hero h1{font:800 clamp(3rem,11vw,8rem)/.9 var(--display);letter-spacing:-.04em;margin:0 0 2rem}
-.hero p{max-width:36rem;font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
-.btns{display:flex;gap:1rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.8rem 1.4rem;border:2px solid var(--ink);text-decoration:none;font-weight:500}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* sabit menü */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem}
+.mark{font:800 1.1rem var(--display);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:.4rem .8rem;border-radius:99px;text-decoration:none;color:var(--muted);white-space:nowrap;font-weight:500;font-size:.97rem}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a.on{background:var(--accent);color:var(--accent-ink)}
+
+.hero{padding:5.5rem 0 4rem}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:.35rem .9rem;border-radius:99px;font-weight:500;font-size:.95rem;margin-bottom:1.5rem}
+.hero h1{font:800 clamp(3rem,11vw,7.5rem)/.92 var(--display);letter-spacing:-.04em;margin:0 0 1.75rem}
+.hero p{max-width:38rem;font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:99px;border:2px solid var(--accent);text-decoration:none;font-weight:500;color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn:hover{text-decoration:underline;text-underline-offset:4px}
 
-section{padding:4rem 0;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-bottom:4rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.stat b{display:block;font:800 2rem/1.1 var(--display);color:var(--accent)}
+.stat span{color:var(--muted);font-size:.95rem}
+
+section{padding:4rem 0;border-top:1px solid var(--line);scroll-margin-top:3.5rem}
 .row{display:grid;grid-template-columns:12rem 1fr;gap:2rem}
 h2{font:800 1.5rem var(--display);letter-spacing:-.02em;margin:0}
-.row > div > p:first-child{margin-top:0}
+.lead{margin-top:0}
 
-.item{padding:1.5rem 0;border-bottom:1px solid var(--line)}
-.item:first-child{padding-top:0}
-.item:last-child{border-bottom:0;padding-bottom:0}
-.item h3{font:500 1.35rem var(--display);margin:0 0 .2rem}
-.meta{color:var(--muted);font-size:.95rem;margin:0 0 .6rem}
-.item ul{margin:0;padding-left:1.1rem;max-width:40rem}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.card h3{font:500 1.15rem var(--display);margin:0 0 .3rem;color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;margin-bottom:1rem}
+.item:last-child{margin-bottom:0}
+.item h3{font:500 1.3rem var(--display);margin:0 0 .15rem}
+.meta{color:var(--accent);font-size:.95rem;font-weight:500;margin:0 0 .2rem}
+.date{color:var(--muted);font-size:.93rem;margin:0}
+.item ul{margin:.8rem 0 0;padding-left:1.1rem}
 .item li{margin:.2rem 0}
+.sub{font:500 1rem var(--display);color:var(--muted);margin:2rem 0 1rem;text-transform:uppercase;letter-spacing:.08em}
+.sub:first-child{margin-top:0}
 
-.cols{columns:2;column-gap:2rem;margin:0;padding-left:1.1rem}
-.cols li{margin:.25rem 0;break-inside:avoid}
-dl{margin:0}
-dt{font-weight:500;margin-top:1rem}
-dt:first-child{margin-top:0}
-dd{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chips li{background:var(--soft);padding:.35rem .9rem;border-radius:99px;font-size:.97rem}
+.group{margin-bottom:1.5rem}
+.group h3{font:500 1rem var(--display);margin:0 0 .6rem;color:var(--accent)}
 
 footer{padding:3rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
-.contact a.mail{font:800 clamp(1.2rem,4vw,2.2rem) var(--display);letter-spacing:-.02em;color:var(--accent);overflow-wrap:anywhere}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.mail{font:800 clamp(1.2rem,4vw,2.2rem) var(--display);letter-spacing:-.02em;color:var(--accent);overflow-wrap:anywhere}
 
-@media (max-width:700px){
+.hero{background:radial-gradient(60rem 28rem at 85% 0%,var(--soft),transparent 70%)}
+.camps{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.2rem 0}
+.camp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.camp.wide{grid-column:1/-1;background:var(--soft)}
+.camp .ico{font-size:1.8rem;line-height:1}
+.camp .when{align-self:flex-start;background:var(--soft);color:var(--accent);font-size:.85rem;font-weight:500;padding:.15rem .7rem;border-radius:99px}
+.camp.wide .when{background:var(--card)}
+.camp h4{font:500 1.25rem/1.25 var(--display);margin:0}
+.camp p{margin:0;color:var(--muted);font-size:.98rem}
+.camp .num{margin-top:auto;padding-top:.6rem;font-weight:500;color:var(--accent)}
+.org{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:1rem}
+.org h3{font:800 1.5rem var(--display);margin:0}
+.org .meta{margin:0}
+.tl{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
+.tl li{position:relative;margin:0 0 1.6rem}
+.tl li:last-child{margin-bottom:0}
+.tl li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.tl b{display:block;font:500 1.15rem var(--display)}
+.tl .y{color:var(--accent);font-weight:500;font-size:.93rem}
+.tl span{display:block;color:var(--muted);font-size:.97rem}
+
+@media (max-width:760px){
+  .camps{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;gap:1rem}
-  nav a{margin:0 1rem 0 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .focus{grid-template-columns:1fr}
   .hero{padding:3.5rem 0 3rem}
-  .cols{columns:1}
+  .bar .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:.5rem;padding-bottom:.4rem}
+  nav{width:100%}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="mark" href="#">Süedanur Özcan</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Süedanur Özcan</a>
     <nav aria-label="Ana menü">
-      <a href="#about">Hakkımda</a><a href="#experience">Deneyim</a><a href="#education">Eğitim</a><a href="#skills">Beceriler</a><a href="#contact">İletişim</a>
+      <a href="#about">Hakkımda</a><a href="#journey">Yolculuğum</a><a href="#volunteer">Gönüllülük</a><a href="#work">İş deneyimi</a><a href="#education">Eğitim</a><a href="#skills">Beceriler</a><a href="#contact">İletişim</a>
     </nav>
-  </header>
+  </div>
+</div>
 
-  <main>
-    <div class="hero">
-      <h1>Süedanur Özcan</h1>
-      <p>Sosyal Hizmet öğrencisiyim. Çocuklara ve ihtiyaç sahibi bireylere yönelik gönüllülük projelerinde görev alıyorum.</p>
-      <div class="btns">
-        <a class="btn primary" href="#experience">Deneyimlerimi gör</a>
-        <a class="btn" href="#contact">İletişime geç</a>
+<main id="top" class="wrap">
+  <div class="hero">
+    <span class="tag">Sosyal Hizmet · 2. sınıf</span>
+    <h1>Süedanur Özcan</h1>
+    <p>İstanbul Sabahattin Zaim Üniversitesi’nde Sosyal Hizmet okuyorum. Çocuklara ve ihtiyaç sahibi bireylere yönelik gönüllülük projelerinde görev alıyorum.</p>
+    <div class="btns">
+      <a class="btn primary" href="#volunteer">Gönüllülük çalışmalarım</a>
+      <a class="btn" href="#contact">İletişime geç</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>2,5 yıl</b><span>gönüllülük deneyimi</span></div>
+    <div class="stat"><b>4</b><span>yardım kampanyası</span></div>
+    <div class="stat"><b>10 çocuk</b><span>sporcu bursu ve abonman desteği (geçen yıl)</span></div>
+    <div class="stat"><b>40 aile</b><span>diğer yardım kampanyalarında destek</span></div>
+  </div>
+
+  <section id="about">
+    <div class="row">
+      <h2>Hakkımda</h2>
+      <div>
+        <p class="lead">Sosyal Hizmet 2. sınıf öğrencisiyim. Yaklaşık iki buçuk yıldır gönüllülük faaliyetleri içinde yer alıyor, özellikle çocuklar ve ihtiyaç sahibi bireylere yönelik sosyal sorumluluk projelerinde aktif görev alıyorum.</p>
+        <p>Gönüllülük deneyimlerimi mesleki gelişimle birleştirerek sosyal hizmet alanında kendimi geliştirmeyi ve topluma fayda sağlayan çalışmalar yürütmeyi hedefliyorum.</p>
+        <div class="focus">
+          <div class="card"><h3>Çocuklar</h3><p>Çocuklara yönelik sosyal sorumluluk projeleri</p></div>
+          <div class="card"><h3>İhtiyaç sahibi bireyler</h3><p>Destek ve dayanışma odaklı gönüllü çalışmalar</p></div>
+          <div class="card"><h3>Mesleki gelişim</h3><p>Saha deneyimini akademik eğitimle birleştirmek</p></div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <section id="about">
-      <div class="row">
-        <h2>Hakkımda</h2>
-        <div>
-          <p>İstanbul Sabahattin Zaim Üniversitesi’nde Sosyal Hizmet 2. sınıf öğrencisiyim. Yaklaşık iki buçuk yıldır gönüllülük faaliyetleri içinde yer alıyor, özellikle çocuklar ve ihtiyaç sahibi bireylere yönelik sosyal sorumluluk projelerinde aktif görev alıyorum.</p>
-          <p>Gönüllülük deneyimlerimi mesleki gelişimle birleştirerek sosyal hizmet alanında kendimi geliştirmeyi ve topluma fayda sağlayan çalışmalar yürütmeyi hedefliyorum.</p>
+  <section id="journey">
+    <div class="row">
+      <h2>Yolculuğum</h2>
+      <ol class="tl">
+        <li><span class="y">2020 – 2024</span><b>TOKİ Kayaşehir Anadolu Lisesi</b><span>Lise eğitimim.</span></li>
+        <li><span class="y">2024</span><b>Sporu Güzelleştir</b><span>Gönüllü Sosyal Hizmetler Birimi’nde yönetim kurulu görevi ve yardım kampanyaları.</span></li>
+        <li><span class="y">2025</span><b>Sosyal Hizmet lisans eğitimi</b><span>İstanbul Sabahattin Zaim Üniversitesi’nde başladım. Aynı yıl Altun Makina’da büro memuru olarak çalıştım.</span></li>
+        <li><span class="y">2026</span><b>Yeni adımlar</b><span>Çiçekzade’de satış ve müşteri hizmetleri, Senin İçin Koşuyorum Platformu’nda koordinasyon görevi.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="volunteer">
+    <div class="row">
+      <h2>Gönüllülük</h2>
+      <div>
+        <div class="org">
+          <h3>Sporu Güzelleştir</h3>
+          <p class="meta">Gönüllü Sosyal Hizmetler Birimi – Yönetim Kurulu · 2024 – 2026</p>
         </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="row">
-        <h2>İş ve gönüllülük deneyimi</h2>
-        <div>
-          <article class="item">
-            <h3>Senin İçin Koşuyorum Platformu</h3>
-            <p class="meta">Gönüllü Sosyal Hizmetler – Platform Koordinasyonu · 2026 – devam ediyor</p>
+        <p style="margin:1rem 0 0;color:var(--muted)">Etkinlik ve eğitim, sosyal medya ve sosyal hizmetler alanlarında çalışan, “Hayal edebilirseniz, gerçekleştirebilirsiniz.” diyen bir oluşum.</p>
+        <p style="margin:.6rem 0 0"><a href="https://www.sporuguzellestir.com" style="color:var(--accent);font-weight:500;margin-right:1.2rem" rel="noopener">Web sitesi</a><a href="https://www.instagram.com/sporu.guzellestir/" style="color:var(--accent);font-weight:500" rel="noopener">Instagram: @sporu.guzellestir</a></p>
+        <div class="camps">
+          <article class="camp">
+            <span class="ico" aria-hidden="true">🍲</span>
+            <span class="when">Ramazan</span>
+            <h4>Bir Sofra da Sen Kur</h4>
+            <p>Ramazan ayında yürüttüğümüz yardım kampanyası. İhtiyaç sahibi ailelere yönelik yardım kolileri hazırladık.</p>
           </article>
-          <article class="item">
-            <h3>Spor Güzelleştir Derneği</h3>
-            <p class="meta">Gönüllü Sosyal Hizmetler Birimi – Yönetim Kurulu · 2024 – 2026</p>
+          <article class="camp">
+            <span class="ico" aria-hidden="true">⚽</span>
+            <span class="when">Spor</span>
+            <h4>Tribün Arkadaşım</h4>
+            <p>Genç İHH ile birlikte yetim kardeşlerimizle bir araya gelip maça gittik. Sporcu bursu ve abonman yardımıyla çocukların spora ve tribüne ulaşmasını destekledik.</p>
+            <span class="num">Geçen yıl 10 çocuk</span>
           </article>
-          <article class="item">
-            <h3>Çiçekzade</h3>
-            <p class="meta">Çiçekçi – Satış ve Müşteri Hizmetleri · 2026</p>
-            <ul>
-              <li>Müşteri taleplerinin karşılanması ve satış sürecinde görev alma</li>
-              <li>Çiçek hazırlama ve mağaza düzenine destek olma</li>
-            </ul>
+          <article class="camp">
+            <span class="ico" aria-hidden="true">🧣</span>
+            <span class="when">Kış</span>
+            <h4>Sarıp Sarmalıyoruz, Üşümüyoruz</h4>
+            <p>Soğuk aylarda ihtiyaç sahiplerine kışlık kıyafet yardımı yaptığımız kampanya.</p>
           </article>
-          <article class="item">
-            <h3>Altun Makina</h3>
-            <p class="meta">Büro Memuru · 2025</p>
-            <ul>
-              <li>Büro ve günlük idari işlerin yürütülmesine destek olma</li>
-              <li>Evrak, dosyalama ve ofis süreçlerinde görev alma</li>
-            </ul>
+          <article class="camp">
+            <span class="ico" aria-hidden="true">📚</span>
+            <span class="when">Eğitim</span>
+            <h4>Sayfa Sayfa Destek</h4>
+            <p>YKS, LGS ve KPSS’ye girecek adaylara kitap yardımı yaptığımız destek kampanyası.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="education">
-      <div class="row">
-        <h2>Eğitim ve sertifikalar</h2>
-        <div>
-          <article class="item">
-            <h3>İstanbul Sabahattin Zaim Üniversitesi</h3>
-            <p class="meta">Sosyal Hizmet, Lisans · 2025 – devam ediyor · 2. sınıf</p>
-          </article>
-          <article class="item">
-            <h3>TOKİ Kayaşehir Anadolu Lisesi</h3>
-            <p class="meta">2020 – 2024</p>
-          </article>
-          <article class="item">
-            <h3>Sertifikalar</h3>
-            <ul>
-              <li>Başakşehir Belediyesi “Mesleğe İlk Adım” eğitimi</li>
-              <li>Başakşehir Belediyesi “Finansal Okuryazarlık” eğitimi</li>
-              <li>AYGAZ Temel Girişimcilik</li>
-            </ul>
+          <article class="camp wide">
+            <span class="ico" aria-hidden="true">🎁</span>
+            <span class="when">Tüm etkinliklerde</span>
+            <h4>Çocuk paketleri</h4>
+            <p>Düzenlediğimiz bütün etkinliklerde katılan çocuklar için çocuk paketleri hazırladık.</p>
           </article>
         </div>
-      </div>
-    </section>
+        <p style="margin:0 0 2rem;color:var(--muted)">Bu kampanyalar dışındaki yardımlarda da toplam 40 aileye destek olduk.</p>
 
-    <section id="skills">
-      <div class="row">
-        <h2>Beceriler</h2>
-        <div>
-          <ul class="cols">
-            <li>Problem çözme</li>
-            <li>Zaman yönetimi ve organizasyon</li>
-            <li>Takım çalışması ve iletişim</li>
-            <li>Dinleme ve empati</li>
-            <li>Detaylara özen ve dikkat</li>
-            <li>Sorumluluk alma ve iş sahiplenme</li>
-            <li>Hedef odaklı çalışma</li>
-            <li>Sürekli gelişim anlayışı</li>
+        <div class="org">
+          <h3>Senin İçin Koşuyorum Platformu</h3>
+          <p class="meta">Gönüllü Sosyal Hizmetler – Platform Koordinasyonu · 2026 – devam ediyor</p>
+        </div>
+        <p style="color:var(--muted)">Yeni kurulan bir platform. Koordinasyon görevini üstlendim; çalışmalar şu an başlangıç aşamasında.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="row">
+      <h2>İş deneyimi</h2>
+      <div>
+        <article class="item">
+          <h3>Çiçekzade</h3>
+          <p class="meta">Çiçekçi – Satış ve Müşteri Hizmetleri</p>
+          <p class="date">2026</p>
+          <ul>
+            <li>Müşteri taleplerinin karşılanması ve satış sürecinde görev alma</li>
+            <li>Çiçek hazırlama ve mağaza düzenine destek olma</li>
           </ul>
-          <dl style="margin-top:2rem">
-            <dt>Diller</dt><dd>İngilizce, İspanyolca</dd>
-            <dt>İlgi alanları</dt><dd>Piyano, yabancı dil öğrenmek, seminerler, yüzme, kamp, izcilik, dans (6–7 yıldır)</dd>
-          </dl>
-        </div>
+        </article>
+        <article class="item">
+          <h3>Altun Makina</h3>
+          <p class="meta">Büro Memuru</p>
+          <p class="date">2025</p>
+          <ul>
+            <li>Büro ve günlük idari işlerin yürütülmesine destek olma</li>
+            <li>Evrak, dosyalama ve ofis süreçlerinde görev alma</li>
+          </ul>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="contact">
-      <div class="row">
-        <h2>İletişim</h2>
-        <div class="contact">
-          <p>Gönüllülük, staj ya da iş birliği için bana e-posta gönderebilirsin.</p>
-          <a class="mail" href="mailto:ozcansuedanur@gmail.com">ozcansuedanur@gmail.com</a>
-        </div>
+  <section id="education">
+    <div class="row">
+      <h2>Eğitim</h2>
+      <div>
+        <h3 class="sub">Okullar</h3>
+        <article class="item">
+          <h3>İstanbul Sabahattin Zaim Üniversitesi</h3>
+          <p class="meta">Sosyal Hizmet, Lisans · 2. sınıf</p>
+          <p class="date">2025 – devam ediyor</p>
+        </article>
+        <article class="item">
+          <h3>TOKİ Kayaşehir Anadolu Lisesi</h3>
+          <p class="date">2020 – 2024</p>
+        </article>
+        <h3 class="sub">Sertifikalar</h3>
+        <article class="item">
+          <ul style="margin-top:0">
+            <li>Başakşehir Belediyesi “Mesleğe İlk Adım” eğitimi</li>
+            <li>Başakşehir Belediyesi “Finansal Okuryazarlık” eğitimi</li>
+            <li>AYGAZ Temel Girişimcilik</li>
+          </ul>
+        </article>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer>© 2026 Süedanur Özcan</footer>
-</div>
+  <section id="skills">
+    <div class="row">
+      <h2>Beceriler</h2>
+      <div>
+        <div class="group"><h3>İletişim ve ilişki</h3>
+          <ul class="chips"><li>Dinleme ve empati</li><li>Takım çalışması ve iletişim</li></ul></div>
+        <div class="group"><h3>Organizasyon</h3>
+          <ul class="chips"><li>Zaman yönetimi ve organizasyon</li><li>Detaylara özen ve dikkat</li><li>Hedef odaklı çalışma</li></ul></div>
+        <div class="group"><h3>Kişisel gelişim</h3>
+          <ul class="chips"><li>Problem çözme</li><li>Sorumluluk alma ve iş sahiplenme</li><li>Sürekli gelişim anlayışı</li></ul></div>
+        <div class="group"><h3>Diller</h3>
+          <ul class="chips"><li>İngilizce</li><li>İspanyolca</li></ul></div>
+        <div class="group"><h3>İlgi alanları</h3>
+          <ul class="chips"><li>Piyano</li><li>Yabancı dil öğrenmek</li><li>Seminerlere katılmak</li><li>Yüzme</li><li>Kamp</li><li>İzcilik</li><li>Dans (6–7 yıldır)</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="row">
+      <h2>İletişim</h2>
+      <div>
+        <p class="lead">Gönüllülük, staj ya da iş birliği için bana e-posta gönderebilirsin.</p>
+        <a class="mail" href="mailto:ozcansuedanur@gmail.com">ozcansuedanur@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Süedanur Özcan</span><a href="#top">Yukarı çık ↑</a></div>
+</footer>
+
+<script>
+(function(){
+  try{
+    var links=[].slice.call(document.querySelectorAll('nav a'));
+    var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});map[e.target.id].classList.add('on');}
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
